@@ -94,6 +94,8 @@ var bpmnXML = `<?xml version="1.0" encoding="UTF-8"?>
   xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
   xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
   xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0"
+  xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0"
   id="Definitions_1" targetNamespace="http://ai-sale-coaching">
 
   <bpmn2:message id="Msg_PlaybookActive" name="PlaybookActivated"/>
@@ -342,112 +344,112 @@ var bpmnXML = `<?xml version="1.0" encoding="UTF-8"?>
       </bpmndi:BPMNShape>
 
       <!-- ── MANAGER ELEMENTS ── -->
-      <bpmndi:BPMNShape id="Shape_SE_Mgr" bpmnElement="SE_Mgr">
+      <bpmndi:BPMNShape id="Shape_SE_Mgr" bpmnElement="SE_Mgr" bioc:stroke="#16A34A" bioc:fill="#DCFCE7" color:background-color="#DCFCE7" color:border-color="#16A34A">
         <dc:Bounds x="92" y="116" width="36" height="36"/>
         <bpmndi:BPMNLabel><dc:Bounds x="72" y="158" width="76" height="27"/></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_T_F01" bpmnElement="T_F01">
+      <bpmndi:BPMNShape id="Shape_T_F01" bpmnElement="T_F01" bioc:stroke="#6B7280" bioc:fill="#FFFFFF" color:background-color="#FFFFFF" color:border-color="#6B7280">
         <dc:Bounds x="178" y="94" width="150" height="80"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_T_F02" bpmnElement="T_F02">
+      <bpmndi:BPMNShape id="Shape_T_F02" bpmnElement="T_F02" bioc:stroke="#6B7280" bioc:fill="#FFFFFF" color:background-color="#FFFFFF" color:border-color="#6B7280">
         <dc:Bounds x="388" y="94" width="150" height="80"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_GW_Weight" bpmnElement="GW_Weight" isMarkerVisible="true">
+      <bpmndi:BPMNShape id="Shape_GW_Weight" bpmnElement="GW_Weight" isMarkerVisible="true" bioc:stroke="#CA8A04" bioc:fill="#FEF9C3" color:background-color="#FEF9C3" color:border-color="#CA8A04">
         <dc:Bounds x="598" y="114" width="40" height="40"/>
         <bpmndi:BPMNLabel><dc:Bounds x="575" y="160" width="86" height="27"/></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_T_FixWeight" bpmnElement="T_FixWeight">
+      <bpmndi:BPMNShape id="Shape_T_FixWeight" bpmnElement="T_FixWeight" bioc:stroke="#6B7280" bioc:fill="#FFFFFF" color:background-color="#FFFFFF" color:border-color="#6B7280">
         <dc:Bounds x="490" y="192" width="120" height="50"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_T_Activate" bpmnElement="T_Activate">
+      <bpmndi:BPMNShape id="Shape_T_Activate" bpmnElement="T_Activate" bioc:stroke="#6B7280" bioc:fill="#FFFFFF" color:background-color="#FFFFFF" color:border-color="#6B7280">
         <dc:Bounds x="698" y="104" width="130" height="60"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_EE_PlaybookReady" bpmnElement="EE_PlaybookReady">
+      <bpmndi:BPMNShape id="Shape_EE_PlaybookReady" bpmnElement="EE_PlaybookReady" bioc:stroke="#DC2626" bioc:fill="#FEE2E2" color:background-color="#FEE2E2" color:border-color="#DC2626">
         <dc:Bounds x="892" y="116" width="36" height="36"/>
         <bpmndi:BPMNLabel><dc:Bounds x="868" y="158" width="84" height="27"/></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
 
-      <bpmndi:BPMNShape id="Shape_ICE_ScorecardMgr" bpmnElement="ICE_ScorecardMgr">
+      <bpmndi:BPMNShape id="Shape_ICE_ScorecardMgr" bpmnElement="ICE_ScorecardMgr" bioc:stroke="#0284C7" bioc:fill="#E0F2FE" color:background-color="#E0F2FE" color:border-color="#0284C7">
         <dc:Bounds x="1102" y="116" width="36" height="36"/>
         <bpmndi:BPMNLabel><dc:Bounds x="1082" y="158" width="76" height="27"/></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_T_F05" bpmnElement="T_F05">
+      <bpmndi:BPMNShape id="Shape_T_F05" bpmnElement="T_F05" bioc:stroke="#6B7280" bioc:fill="#FFFFFF" color:background-color="#FFFFFF" color:border-color="#6B7280">
         <dc:Bounds x="1188" y="94" width="150" height="80"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_GW_Review" bpmnElement="GW_Review" isMarkerVisible="true">
+      <bpmndi:BPMNShape id="Shape_GW_Review" bpmnElement="GW_Review" isMarkerVisible="true" bioc:stroke="#CA8A04" bioc:fill="#FEF9C3" color:background-color="#FEF9C3" color:border-color="#CA8A04">
         <dc:Bounds x="1398" y="114" width="40" height="40"/>
         <bpmndi:BPMNLabel><dc:Bounds x="1375" y="160" width="86" height="27"/></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_T_F06" bpmnElement="T_F06">
+      <bpmndi:BPMNShape id="Shape_T_F06" bpmnElement="T_F06" bioc:stroke="#6B7280" bioc:fill="#FFFFFF" color:background-color="#FFFFFF" color:border-color="#6B7280">
         <dc:Bounds x="1498" y="50" width="150" height="70"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_T_F07" bpmnElement="T_F07">
+      <bpmndi:BPMNShape id="Shape_T_F07" bpmnElement="T_F07" bioc:stroke="#6B7280" bioc:fill="#FFFFFF" color:background-color="#FFFFFF" color:border-color="#6B7280">
         <dc:Bounds x="1498" y="150" width="150" height="70"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_GW_ReviewJoin" bpmnElement="GW_ReviewJoin" isMarkerVisible="true">
+      <bpmndi:BPMNShape id="Shape_GW_ReviewJoin" bpmnElement="GW_ReviewJoin" isMarkerVisible="true" bioc:stroke="#CA8A04" bioc:fill="#FEF9C3" color:background-color="#FEF9C3" color:border-color="#CA8A04">
         <dc:Bounds x="1708" y="114" width="40" height="40"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_EE_ReviewDone" bpmnElement="EE_ReviewDone">
+      <bpmndi:BPMNShape id="Shape_EE_ReviewDone" bpmnElement="EE_ReviewDone" bioc:stroke="#DC2626" bioc:fill="#FEE2E2" color:background-color="#FEE2E2" color:border-color="#DC2626">
         <dc:Bounds x="1812" y="116" width="36" height="36"/>
         <bpmndi:BPMNLabel><dc:Bounds x="1792" y="158" width="76" height="27"/></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
 
       <!-- ── SYSTEM ELEMENTS ── -->
-      <bpmndi:BPMNShape id="Shape_SE_System" bpmnElement="SE_System">
+      <bpmndi:BPMNShape id="Shape_SE_System" bpmnElement="SE_System" bioc:stroke="#16A34A" bioc:fill="#DCFCE7" color:background-color="#DCFCE7" color:border-color="#16A34A">
         <dc:Bounds x="92" y="406" width="36" height="36"/>
         <bpmndi:BPMNLabel><dc:Bounds x="72" y="448" width="76" height="27"/></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_T_F04" bpmnElement="T_F04">
+      <bpmndi:BPMNShape id="Shape_T_F04" bpmnElement="T_F04" bioc:stroke="#1E40AF" bioc:fill="#DBEAFE" color:background-color="#DBEAFE" color:border-color="#1E40AF">
         <dc:Bounds x="178" y="384" width="150" height="80"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_T_F10" bpmnElement="T_F10">
+      <bpmndi:BPMNShape id="Shape_T_F10" bpmnElement="T_F10" bioc:stroke="#1E40AF" bioc:fill="#DBEAFE" color:background-color="#DBEAFE" color:border-color="#1E40AF">
         <dc:Bounds x="388" y="384" width="150" height="80"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_T_F11" bpmnElement="T_F11">
+      <bpmndi:BPMNShape id="Shape_T_F11" bpmnElement="T_F11" bioc:stroke="#1E40AF" bioc:fill="#DBEAFE" color:background-color="#DBEAFE" color:border-color="#1E40AF">
         <dc:Bounds x="598" y="384" width="150" height="80"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_GW_PSplit" bpmnElement="GW_PSplit">
+      <bpmndi:BPMNShape id="Shape_GW_PSplit" bpmnElement="GW_PSplit" bioc:stroke="#CA8A04" bioc:fill="#FEF9C3" color:background-color="#FEF9C3" color:border-color="#CA8A04">
         <dc:Bounds x="808" y="404" width="40" height="40"/>
         <bpmndi:BPMNLabel><dc:Bounds x="808" y="384" width="40" height="14"/></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_T_F12" bpmnElement="T_F12">
+      <bpmndi:BPMNShape id="Shape_T_F12" bpmnElement="T_F12" bioc:stroke="#1E40AF" bioc:fill="#DBEAFE" color:background-color="#DBEAFE" color:border-color="#1E40AF">
         <dc:Bounds x="908" y="310" width="150" height="80"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_T_F13" bpmnElement="T_F13">
+      <bpmndi:BPMNShape id="Shape_T_F13" bpmnElement="T_F13" bioc:stroke="#1E40AF" bioc:fill="#DBEAFE" color:background-color="#DBEAFE" color:border-color="#1E40AF">
         <dc:Bounds x="908" y="394" width="150" height="80"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_T_F14" bpmnElement="T_F14">
+      <bpmndi:BPMNShape id="Shape_T_F14" bpmnElement="T_F14" bioc:stroke="#1E40AF" bioc:fill="#DBEAFE" color:background-color="#DBEAFE" color:border-color="#1E40AF">
         <dc:Bounds x="908" y="478" width="150" height="80"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_GW_PJoin" bpmnElement="GW_PJoin">
+      <bpmndi:BPMNShape id="Shape_GW_PJoin" bpmnElement="GW_PJoin" bioc:stroke="#CA8A04" bioc:fill="#FEF9C3" color:background-color="#FEF9C3" color:border-color="#CA8A04">
         <dc:Bounds x="1118" y="404" width="40" height="40"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_T_F15" bpmnElement="T_F15">
+      <bpmndi:BPMNShape id="Shape_T_F15" bpmnElement="T_F15" bioc:stroke="#1E40AF" bioc:fill="#DBEAFE" color:background-color="#DBEAFE" color:border-color="#1E40AF">
         <dc:Bounds x="1218" y="384" width="150" height="80"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_T_F16" bpmnElement="T_F16">
+      <bpmndi:BPMNShape id="Shape_T_F16" bpmnElement="T_F16" bioc:stroke="#1E40AF" bioc:fill="#DBEAFE" color:background-color="#DBEAFE" color:border-color="#1E40AF">
         <dc:Bounds x="1428" y="384" width="150" height="80"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_EE_System" bpmnElement="EE_System">
+      <bpmndi:BPMNShape id="Shape_EE_System" bpmnElement="EE_System" bioc:stroke="#DC2626" bioc:fill="#FEE2E2" color:background-color="#FEE2E2" color:border-color="#DC2626">
         <dc:Bounds x="1648" y="406" width="36" height="36"/>
         <bpmndi:BPMNLabel><dc:Bounds x="1628" y="448" width="76" height="27"/></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
 
       <!-- ── REP ELEMENTS ── -->
-      <bpmndi:BPMNShape id="Shape_ICE_ScorecardRep" bpmnElement="ICE_ScorecardRep">
+      <bpmndi:BPMNShape id="Shape_ICE_ScorecardRep" bpmnElement="ICE_ScorecardRep" bioc:stroke="#0284C7" bioc:fill="#E0F2FE" color:background-color="#E0F2FE" color:border-color="#0284C7">
         <dc:Bounds x="1648" y="666" width="36" height="36"/>
         <bpmndi:BPMNLabel><dc:Bounds x="1622" y="708" width="88" height="27"/></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_T_Rep_Score" bpmnElement="T_Rep_Score">
+      <bpmndi:BPMNShape id="Shape_T_Rep_Score" bpmnElement="T_Rep_Score" bioc:stroke="#6B7280" bioc:fill="#FFFFFF" color:background-color="#FFFFFF" color:border-color="#6B7280">
         <dc:Bounds x="1744" y="644" width="150" height="80"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_T_Rep_Top3" bpmnElement="T_Rep_Top3">
+      <bpmndi:BPMNShape id="Shape_T_Rep_Top3" bpmnElement="T_Rep_Top3" bioc:stroke="#6B7280" bioc:fill="#FFFFFF" color:background-color="#FFFFFF" color:border-color="#6B7280">
         <dc:Bounds x="1954" y="644" width="150" height="80"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_T_Rep_Transcript" bpmnElement="T_Rep_Transcript">
+      <bpmndi:BPMNShape id="Shape_T_Rep_Transcript" bpmnElement="T_Rep_Transcript" bioc:stroke="#6B7280" bioc:fill="#FFFFFF" color:background-color="#FFFFFF" color:border-color="#6B7280">
         <dc:Bounds x="1744" y="740" width="150" height="80"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_EE_Rep" bpmnElement="EE_Rep">
+      <bpmndi:BPMNShape id="Shape_EE_Rep" bpmnElement="EE_Rep" bioc:stroke="#DC2626" bioc:fill="#FEE2E2" color:background-color="#FEE2E2" color:border-color="#DC2626">
         <dc:Bounds x="1960" y="762" width="36" height="36"/>
         <bpmndi:BPMNLabel><dc:Bounds x="1944" y="804" width="68" height="14"/></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
@@ -491,7 +493,7 @@ var bpmnXML = `<?xml version="1.0" encoding="UTF-8"?>
         <bpmndi:BPMNLabel><dc:Bounds x="1560" y="116" width="36" height="14"/></bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_F_R4" bpmnElement="F_R4">
-        <di:waypoint x="1648" y="85"/><di:waypoint x="1668" y="85"/><di:waypoint x="1668" y="150"/><di:waypoint x="1648" y="185"/><di:waypoint x="1498" y="185"/>
+        <di:waypoint x="1573" y="120"/><di:waypoint x="1573" y="150"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_F_R5" bpmnElement="F_R5">
         <di:waypoint x="1648" y="185"/><di:waypoint x="1728" y="185"/><di:waypoint x="1728" y="154"/>
