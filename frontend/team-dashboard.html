@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Sale Coaching — Team Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    * { font-family: 'Inter', sans-serif; }
+    .sidebar-link { transition: all 0.15s; }
+    .sidebar-link:hover, .sidebar-link.active { background: rgba(255,255,255,0.12); }
+    .post-mvp { opacity: 0.7; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+<div class="flex h-screen overflow-hidden">
+  <!-- Sidebar -->
+  <!-- Sidebar (desktop only) -->
+  <aside class="hidden md:flex md:w-64 bg-blue-900 text-white flex-col flex-shrink-0">
+    <div class="px-6 py-5 border-b border-blue-800">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center font-bold text-sm">AI</div>
+        <div><div class="font-semibold text-sm">AI Sale Coaching</div><div class="text-blue-300 text-xs">Coaching & Scoring</div></div>
+      </div>
+    </div>
+    <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+      <a href="index.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-blue-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Dashboard
+      </a>
+      <a href="calls.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-blue-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        Calls
+      </a>
+      <a href="scorecard.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-blue-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        Scorecards
+      </a>
+      <a href="playbook.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-blue-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        Playbooks
+      </a>
+      <div class="pt-2 pb-1 px-3 text-xs font-semibold text-blue-400 uppercase tracking-wider">Analytics</div>
+      <a href="team-dashboard.html" class="sidebar-link active flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Team Dashboard
+      </a>
+      <a href="analytics.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-blue-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        Suggestion Analytics
+      </a>
+    </nav>
+    <div class="px-4 py-4 border-t border-blue-800">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-xs font-semibold">MA</div>
+        <div><div class="text-sm font-medium">Michael Admin</div><div class="text-blue-400 text-xs">Manager</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="flex-1 overflow-y-auto pb-20 md:pb-0">
+    <header class="bg-white border-b border-gray-200 px-4 md:px-8 py-3 md:py-4 flex items-center justify-between sticky top-0 z-10">
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-lg md:text-xl font-semibold">Team Dashboard</h1>
+          <span class="bg-gray-200 text-gray-600 text-xs font-semibold px-2 py-0.5 rounded">Post-MVP</span>
+        </div>
+        <p class="text-xs md:text-sm text-gray-500 hidden sm:block">F-08 · F-09 — Team performance overview</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <select class="text-xs md:text-sm border border-gray-200 rounded-lg px-2 md:px-3 py-1.5 md:py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option>All Teams</option>
+          <option>Enterprise</option>
+          <option>SMB</option>
+        </select>
+        <select id="dateFilter" class="text-xs md:text-sm border border-gray-200 rounded-lg px-2 md:px-3 py-1.5 md:py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" onchange="updateCharts(this.value)">
+          <option value="month">Month</option>
+          <option value="quarter">Quarter</option>
+          <option value="week">Week</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Post-MVP Banner -->
+    <div class="mx-8 mt-6 bg-yellow-50 border border-yellow-200 rounded-xl px-5 py-3 flex items-center gap-3">
+      <svg class="w-5 h-5 text-yellow-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+      <p class="text-sm text-yellow-800"><strong>Post-MVP Feature</strong> — F-08 and F-09 are scheduled for the next release. The data shown below is illustrative.</p>
+    </div>
+
+    <div class="p-4 md:p-8 space-y-5 md:space-y-8">
+
+      <!-- F-08: Team Overview KPIs -->
+      <div>
+        <h2 class="font-semibold text-sm text-gray-500 uppercase tracking-wider mb-4">F-08 — Team Performance Overview</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+          <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <div class="text-sm text-gray-500 mb-2">Team Avg Score</div>
+            <div class="text-3xl font-bold">72</div>
+            <div class="text-sm text-green-600 mt-1">↑ +4 vs last month</div>
+            <div class="mt-3 w-full bg-gray-100 rounded-full h-2"><div class="bg-green-500 h-2 rounded-full" style="width:72%"></div></div>
+          </div>
+          <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <div class="text-sm text-gray-500 mb-2">Calls Reviewed</div>
+            <div class="text-3xl font-bold">247</div>
+            <div class="text-sm text-gray-500 mt-1">18 this week</div>
+          </div>
+          <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <div class="text-sm text-gray-500 mb-2">Active Reps</div>
+            <div class="text-3xl font-bold">6 <span class="text-lg font-normal text-gray-400">/ 12</span></div>
+            <div class="text-sm text-gray-500 mt-1">Calls logged this month</div>
+          </div>
+          <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <div class="text-sm text-gray-500 mb-2">Weakest Criterion</div>
+            <div class="text-xl font-bold mt-1">Objection Handling</div>
+            <div class="text-sm text-red-500 mt-1">Team avg: 48 / 100</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts row -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+        <!-- Team avg score over time -->
+        <div class="bg-white border border-gray-200 rounded-xl p-6">
+          <h3 class="font-semibold mb-4">Team Average Score Over Time</h3>
+          <canvas id="teamScoreChart" height="160"></canvas>
+        </div>
+
+        <!-- Weakest criteria -->
+        <div class="bg-white border border-gray-200 rounded-xl p-6">
+          <h3 class="font-semibold mb-4">Criteria Performance — Team Average</h3>
+          <canvas id="criteriaBarChart" height="160"></canvas>
+        </div>
+      </div>
+
+      <!-- F-08: Rep Ranking Table -->
+      <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+        <div class="px-6 py-4 border-b border-gray-200">
+          <h3 class="font-semibold">Rep Rankings — F-08</h3>
+          <p class="text-xs text-gray-400 mt-0.5">Ranked by average score over the selected period</p>
+        </div>
+        <table class="w-full text-sm">
+          <thead class="bg-gray-50 border-b border-gray-200">
+            <tr class="text-gray-500 text-left">
+              <th class="px-6 py-3 font-medium">Rank</th>
+              <th class="px-6 py-3 font-medium">Rep</th>
+              <th class="px-6 py-3 font-medium">Avg Score</th>
+              <th class="px-6 py-3 font-medium">Trend</th>
+              <th class="px-6 py-3 font-medium">Calls</th>
+              <th class="px-6 py-3 font-medium">Top Weakness</th>
+              <th class="px-6 py-3 font-medium"></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            <tr class="hover:bg-gray-50">
+              <td class="px-6 py-4"><span class="text-xl">🥇</span></td>
+              <td class="px-6 py-4"><div class="font-medium">Sarah Johnson</div></td>
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-2">
+                  <div class="w-20 bg-gray-100 rounded-full h-2"><div class="bg-green-500 h-2 rounded-full" style="width:84%"></div></div>
+                  <span class="font-semibold text-green-600">84</span>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-green-600 font-medium">↑ +6</td>
+              <td class="px-6 py-4 text-gray-500">28</td>
+              <td class="px-6 py-4"><span class="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full">Champion</span></td>
+              <td class="px-6 py-4"><button onclick="showRepDetail('Sarah Johnson')" class="text-blue-600 text-xs hover:underline">View progress →</button></td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-6 py-4"><span class="text-xl">🥈</span></td>
+              <td class="px-6 py-4"><div class="font-medium">James Park</div></td>
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-2">
+                  <div class="w-20 bg-gray-100 rounded-full h-2"><div class="bg-green-400 h-2 rounded-full" style="width:78%"></div></div>
+                  <span class="font-semibold text-green-600">78</span>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-green-600 font-medium">↑ +3</td>
+              <td class="px-6 py-4 text-gray-500">22</td>
+              <td class="px-6 py-4"><span class="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full">Closing</span></td>
+              <td class="px-6 py-4"><button onclick="showRepDetail('James Park')" class="text-blue-600 text-xs hover:underline">View progress →</button></td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-6 py-4"><span class="text-xl">🥉</span></td>
+              <td class="px-6 py-4"><div class="font-medium">Tom Bradley</div></td>
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-2">
+                  <div class="w-20 bg-gray-100 rounded-full h-2"><div class="bg-yellow-400 h-2 rounded-full" style="width:74%"></div></div>
+                  <span class="font-semibold text-yellow-600">74</span>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-gray-500">→ 0</td>
+              <td class="px-6 py-4 text-gray-500">19</td>
+              <td class="px-6 py-4"><span class="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full">Objection Handling</span></td>
+              <td class="px-6 py-4"><button onclick="showRepDetail('Tom Bradley')" class="text-blue-600 text-xs hover:underline">View progress →</button></td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-6 py-4 text-gray-400 font-medium">4</td>
+              <td class="px-6 py-4"><div class="font-medium">Maria Lopez</div></td>
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-2">
+                  <div class="w-20 bg-gray-100 rounded-full h-2"><div class="bg-yellow-400 h-2 rounded-full" style="width:68%"></div></div>
+                  <span class="font-semibold text-yellow-600">68</span>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-green-600 font-medium">↑ +5</td>
+              <td class="px-6 py-4 text-gray-500">24</td>
+              <td class="px-6 py-4"><span class="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full">Budget Discovery</span></td>
+              <td class="px-6 py-4"><button onclick="showRepDetail('Maria Lopez')" class="text-blue-600 text-xs hover:underline">View progress →</button></td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-6 py-4 text-gray-400 font-medium">5</td>
+              <td class="px-6 py-4"><div class="font-medium">David Chen</div></td>
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-2">
+                  <div class="w-20 bg-gray-100 rounded-full h-2"><div class="bg-yellow-400 h-2 rounded-full" style="width:61%"></div></div>
+                  <span class="font-semibold text-yellow-600">61</span>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-red-500 font-medium">↓ -2</td>
+              <td class="px-6 py-4 text-gray-500">31</td>
+              <td class="px-6 py-4"><span class="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full">Objection Handling</span></td>
+              <td class="px-6 py-4"><button onclick="showRepDetail('David Chen')" class="text-blue-600 text-xs hover:underline">View progress →</button></td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-6 py-4 text-gray-400 font-medium">6</td>
+              <td class="px-6 py-4"><div class="font-medium">Anna Williams</div></td>
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-2">
+                  <div class="w-20 bg-gray-100 rounded-full h-2"><div class="bg-red-400 h-2 rounded-full" style="width:45%"></div></div>
+                  <span class="font-semibold text-red-600">45</span>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-red-500 font-medium">↓ -8</td>
+              <td class="px-6 py-4 text-gray-500">16</td>
+              <td class="px-6 py-4"><span class="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full">Metrics</span></td>
+              <td class="px-6 py-4"><button onclick="showRepDetail('Anna Williams')" class="text-blue-600 text-xs hover:underline">View progress →</button></td>
+            </tr>
+          </tbody>
+        </table>
+        </div><!-- end overflow-x-auto -->
+      </div>
+
+      <!-- F-09: Rep Progress Detail -->
+      <div id="repDetailSection" class="bg-white border border-gray-200 rounded-xl overflow-hidden" style="display:none">
+        <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+          <div>
+            <h3 class="font-semibold">Rep Improvement Progress — F-09</h3>
+            <p class="text-sm text-gray-500" id="repDetailName">Sarah Johnson</p>
+          </div>
+          <button onclick="document.getElementById('repDetailSection').style.display='none'" class="text-gray-400 hover:text-gray-600 text-xs">Close ✕</button>
+        </div>
+        <div class="p-4 md:p-6 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+          <div>
+            <h4 class="text-sm font-medium text-gray-600 mb-3">Score Over Time vs Team Average</h4>
+            <canvas id="repProgressChart" height="160"></canvas>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-gray-600 mb-3">Criteria Breakdown (Last 4 Calls)</h4>
+            <div class="space-y-3" id="repCriteriaBreakdown">
+              <div class="flex items-center gap-3">
+                <span class="text-xs text-gray-500 w-28">Metrics</span>
+                <div class="flex-1 bg-gray-100 rounded-full h-2"><div class="bg-green-500 h-2 rounded-full" style="width:88%"></div></div>
+                <span class="text-xs font-medium w-8 text-right">88%</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-xs text-gray-500 w-28">Economic Buyer</span>
+                <div class="flex-1 bg-gray-100 rounded-full h-2"><div class="bg-green-400 h-2 rounded-full" style="width:75%"></div></div>
+                <span class="text-xs font-medium w-8 text-right">75%</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-xs text-gray-500 w-28">Decision Criteria</span>
+                <div class="flex-1 bg-gray-100 rounded-full h-2"><div class="bg-yellow-400 h-2 rounded-full" style="width:70%"></div></div>
+                <span class="text-xs font-medium w-8 text-right">70%</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-xs text-gray-500 w-28">Identified Pain</span>
+                <div class="flex-1 bg-gray-100 rounded-full h-2"><div class="bg-yellow-400 h-2 rounded-full" style="width:65%"></div></div>
+                <span class="text-xs font-medium w-8 text-right">65%</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-xs text-gray-500 w-28">Champion</span>
+                <div class="flex-1 bg-gray-100 rounded-full h-2"><div class="bg-red-400 h-2 rounded-full" style="width:35%"></div></div>
+                <span class="text-xs font-medium w-8 text-right text-red-500">35%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Mobile Bottom Tab Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-30" style="padding-bottom:env(safe-area-inset-bottom)">
+  <div class="flex">
+    <a href="index.html" class="tab-item flex flex-col items-center py-2 flex-1 gap-0.5 text-gray-400">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <span class="text-[10px] font-medium">Home</span>
+    </a>
+    <a href="calls.html" class="tab-item flex flex-col items-center py-2 flex-1 gap-0.5 text-gray-400">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+      <span class="text-[10px] font-medium">Calls</span>
+    </a>
+    <a href="scorecard.html" class="tab-item flex flex-col items-center py-2 flex-1 gap-0.5 text-gray-400">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+      <span class="text-[10px] font-medium">Scorecard</span>
+    </a>
+    <a href="playbook.html" class="tab-item flex flex-col items-center py-2 flex-1 gap-0.5 text-gray-400">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+      <span class="text-[10px] font-medium">Playbooks</span>
+    </a>
+    <a href="analytics.html" class="tab-item flex flex-col items-center py-2 flex-1 gap-0.5 text-blue-600">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      <span class="text-[10px] font-semibold">Analytics</span>
+    </a>
+  </div>
+</nav>
+
+<script>
+  let repProgressChart = null;
+
+  new Chart(document.getElementById('teamScoreChart'), {
+    type: 'line',
+    data: {
+      labels: ['Jan', 'Feb', 'Mar W1', 'Mar W2', 'Mar W3', 'Mar W4'],
+      datasets: [{
+        label: 'Team Avg',
+        data: [62, 65, 67, 69, 71, 72],
+        borderColor: '#3B82F6', backgroundColor: 'rgba(59,130,246,0.08)',
+        tension: 0.4, fill: true, pointRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: { y: { min: 50, max: 100, grid: { color: '#F3F4F6' } }, x: { grid: { display: false } } }
+    }
+  });
+
+  new Chart(document.getElementById('criteriaBarChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Metrics', 'Econ Buyer', 'Dec Criteria', 'Dec Process', 'Pain', 'Champion'],
+      datasets: [{
+        label: 'Team Avg (%)',
+        data: [78, 65, 72, 80, 68, 48],
+        backgroundColor: ['#10B981','#10B981','#10B981','#10B981','#FBBF24','#EF4444'],
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: { y: { min: 0, max: 100, grid: { color: '#F3F4F6' } }, x: { grid: { display: false } } }
+    }
+  });
+
+  function showRepDetail(repName) {
+    document.getElementById('repDetailName').textContent = repName;
+    document.getElementById('repDetailSection').style.display = 'block';
+    document.getElementById('repDetailSection').scrollIntoView({ behavior: 'smooth' });
+
+    if (repProgressChart) repProgressChart.destroy();
+    const repData = {
+      'Sarah Johnson': [76, 80, 82, 84],
+      'James Park': [70, 72, 76, 78],
+      'Tom Bradley': [74, 72, 74, 74],
+      'Maria Lopez': [58, 62, 65, 68],
+      'David Chen': [65, 63, 62, 61],
+      'Anna Williams': [58, 55, 50, 45],
+    };
+    repProgressChart = new Chart(document.getElementById('repProgressChart'), {
+      type: 'line',
+      data: {
+        labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+        datasets: [{
+          label: repName,
+          data: repData[repName] || [70, 72, 74, 76],
+          borderColor: '#3B82F6', backgroundColor: 'rgba(59,130,246,0.08)', tension: 0.4, fill: true, pointRadius: 4
+        }, {
+          label: 'Team Avg',
+          data: [68, 69, 71, 72],
+          borderColor: '#D1D5DB', borderDash: [4,4], tension: 0.4, pointRadius: 3
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } },
+        scales: { y: { min: 40, max: 100, grid: { color: '#F3F4F6' } }, x: { grid: { display: false } } }
+      }
+    });
+  }
+
+  function updateCharts(period) { /* In production: re-fetch data for period */ }
+</script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Sale Coaching — Suggestion Analytics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    * { font-family: 'Inter', sans-serif; }
+    .sidebar-link { transition: all 0.15s; }
+    .sidebar-link:hover, .sidebar-link.active { background: rgba(255,255,255,0.12); }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+<div class="flex h-screen overflow-hidden">
+  <!-- Sidebar -->
+  <!-- Sidebar (desktop only) -->
+  <aside class="hidden md:flex md:w-64 bg-blue-900 text-white flex-col flex-shrink-0">
+    <div class="px-6 py-5 border-b border-blue-800">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center font-bold text-sm">AI</div>
+        <div><div class="font-semibold text-sm">AI Sale Coaching</div><div class="text-blue-300 text-xs">Coaching & Scoring</div></div>
+      </div>
+    </div>
+    <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+      <a href="index.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-blue-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Dashboard
+      </a>
+      <a href="calls.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-blue-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        Calls
+      </a>
+      <a href="scorecard.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-blue-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        Scorecards
+      </a>
+      <a href="playbook.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-blue-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        Playbooks
+      </a>
+      <div class="pt-2 pb-1 px-3 text-xs font-semibold text-blue-400 uppercase tracking-wider">Analytics</div>
+      <a href="team-dashboard.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-blue-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Team Dashboard
+      </a>
+      <a href="analytics.html" class="sidebar-link active flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        Suggestion Analytics
+      </a>
+    </nav>
+    <div class="px-4 py-4 border-t border-blue-800">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-xs font-semibold">MA</div>
+        <div><div class="text-sm font-medium">Michael Admin</div><div class="text-blue-400 text-xs">Manager</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="flex-1 overflow-y-auto pb-20 md:pb-0">
+    <header class="bg-white border-b border-gray-200 px-4 md:px-8 py-3 md:py-4 flex items-center justify-between sticky top-0 z-10">
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-lg md:text-xl font-semibold">Analytics</h1>
+          <span class="bg-gray-200 text-gray-600 text-xs font-semibold px-2 py-0.5 rounded">Post-MVP</span>
+        </div>
+        <p class="text-xs md:text-sm text-gray-500 hidden sm:block">F-17 · F-18 — Suggestion quality and missed moment trends</p>
+      </div>
+      <div class="flex items-center gap-1.5 md:gap-3">
+        <select class="text-xs md:text-sm border border-gray-200 rounded-lg px-2 md:px-3 py-1.5 md:py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 hidden md:block">
+          <option>All Teams</option>
+          <option>Enterprise Team</option>
+          <option>SMB Team</option>
+        </select>
+        <input type="date" class="text-xs border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500 hidden md:block"/>
+        <span class="text-sm text-gray-400 hidden md:inline">to</span>
+        <input type="date" class="text-xs border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500 hidden md:block"/>
+        <!-- Mobile filter button -->
+        <button class="md:hidden p-2 rounded-lg border border-gray-200 text-gray-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L13 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 017 21v-7.586L3.293 6.707A1 1 0 013 6V4z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Post-MVP Banner -->
+    <div class="mx-8 mt-6 bg-yellow-50 border border-yellow-200 rounded-xl px-5 py-3 flex items-center gap-3">
+      <svg class="w-5 h-5 text-yellow-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+      <p class="text-sm text-yellow-800"><strong>Post-MVP Feature</strong> — F-17 and F-18 require minimum 20–30 scored calls and manager rating data. Data below is illustrative.</p>
+    </div>
+
+    <div class="p-4 md:p-8 space-y-5 md:space-y-8">
+
+      <!-- F-18 KPIs -->
+      <div>
+        <h2 class="font-semibold text-sm text-gray-500 uppercase tracking-wider mb-3 md:mb-4">F-18 — Team Missed Moment Overview</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+          <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <div class="text-sm text-gray-500 mb-2">Total Missed Moments</div>
+            <div class="text-3xl font-bold">891</div>
+            <div class="text-xs text-gray-400 mt-1">Across 247 calls</div>
+          </div>
+          <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <div class="text-sm text-gray-500 mb-2">Avg per Call</div>
+            <div class="text-3xl font-bold">3.6</div>
+            <div class="text-xs text-gray-400 mt-1">Industry benchmark: 2.1</div>
+          </div>
+          <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <div class="text-sm text-gray-500 mb-2">High-Impact Moments</div>
+            <div class="text-3xl font-bold text-red-600">312</div>
+            <div class="text-xs text-red-500 mt-1">35% of all moments</div>
+          </div>
+          <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <div class="text-sm text-gray-500 mb-2">Suggestion Usefulness</div>
+            <div class="text-3xl font-bold text-green-600">74%</div>
+            <div class="text-xs text-gray-400 mt-1">F-17 · Manager ratings</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts row -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
+
+        <!-- Missed moment distribution -->
+        <div class="lg:col-span-2 bg-white border border-gray-200 rounded-xl p-4 md:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-semibold">F-18 — Missed Moment Distribution by Type</h3>
+            <select class="text-sm border border-gray-200 rounded-lg px-3 py-1 focus:outline-none">
+              <option>By count</option>
+              <option>By % of calls</option>
+            </select>
+          </div>
+          <canvas id="distributionChart" height="160"></canvas>
+        </div>
+
+        <!-- Top 3 improvement areas -->
+        <div class="bg-white border border-gray-200 rounded-xl p-6">
+          <h3 class="font-semibold mb-4">Top 3 Areas Needing Improvement</h3>
+          <div class="space-y-5">
+            <div class="border border-red-100 bg-red-50 rounded-xl p-4">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-lg">🔴</span>
+                <span class="font-semibold text-sm">#1 Objection Handling</span>
+              </div>
+              <div class="text-xs text-gray-600 mb-2">338 occurrences · 38% of all missed moments</div>
+              <div class="w-full bg-gray-100 rounded-full h-2"><div class="bg-red-400 h-2 rounded-full" style="width:38%"></div></div>
+              <div class="text-xs text-red-700 mt-2">Affects: 5 out of 6 reps</div>
+            </div>
+
+            <div class="border border-orange-100 bg-orange-50 rounded-xl p-4">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-lg">🟠</span>
+                <span class="font-semibold text-sm">#2 Discovery</span>
+              </div>
+              <div class="text-xs text-gray-600 mb-2">232 occurrences · 26% of all missed moments</div>
+              <div class="w-full bg-gray-100 rounded-full h-2"><div class="bg-orange-400 h-2 rounded-full" style="width:26%"></div></div>
+              <div class="text-xs text-orange-700 mt-2">Affects: 4 out of 6 reps</div>
+            </div>
+
+            <div class="border border-yellow-100 bg-yellow-50 rounded-xl p-4">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-lg">🟡</span>
+                <span class="font-semibold text-sm">#3 Closing</span>
+              </div>
+              <div class="text-xs text-gray-600 mb-2">169 occurrences · 19% of all missed moments</div>
+              <div class="w-full bg-gray-100 rounded-full h-2"><div class="bg-yellow-400 h-2 rounded-full" style="width:19%"></div></div>
+              <div class="text-xs text-yellow-700 mt-2">Affects: 3 out of 6 reps</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trend over time -->
+      <div class="bg-white border border-gray-200 rounded-xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-semibold">Missed Moment Trends Over Time</h3>
+          <p class="text-xs text-gray-400">Are we improving on the key areas?</p>
+        </div>
+        <canvas id="trendChart" height="80"></canvas>
+      </div>
+
+      <!-- F-17: Suggestion Quality -->
+      <div class="bg-white border border-gray-200 rounded-xl p-6">
+        <div class="flex items-center gap-2 mb-6">
+          <h3 class="font-semibold">F-17 — Suggestion Quality Ratings</h3>
+          <span class="bg-gray-200 text-gray-600 text-xs px-2 py-0.5 rounded">Post-MVP</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+          <div>
+            <h4 class="text-sm font-medium text-gray-600 mb-3">Usefulness by Situation Type</h4>
+            <canvas id="qualityChart" height="160"></canvas>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-gray-600 mb-4">Recent Manager Ratings</h4>
+            <div class="space-y-3">
+              <div class="flex items-start gap-3 p-3 rounded-lg border border-gray-100 hover:bg-gray-50">
+                <span class="text-green-500 mt-0.5">👍</span>
+                <div class="flex-1">
+                  <div class="text-xs font-semibold">"You could ask about budget timeline..."</div>
+                  <div class="text-xs text-gray-400 mt-0.5">Discovery · Rated by MA · Mar 22</div>
+                </div>
+                <span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Useful</span>
+              </div>
+              <div class="flex items-start gap-3 p-3 rounded-lg border border-gray-100 hover:bg-gray-50">
+                <span class="text-green-500 mt-0.5">👍</span>
+                <div class="flex-1">
+                  <div class="text-xs font-semibold">"Acknowledge the implementation concern..."</div>
+                  <div class="text-xs text-gray-400 mt-0.5">Objection Handling · Rated by MA · Mar 22</div>
+                </div>
+                <span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Useful</span>
+              </div>
+              <div class="flex items-start gap-3 p-3 rounded-lg border border-gray-100 hover:bg-gray-50">
+                <span class="text-red-400 mt-0.5">👎</span>
+                <div class="flex-1">
+                  <div class="text-xs font-semibold">"You could close with a trial proposal..."</div>
+                  <div class="text-xs text-gray-400 mt-0.5">Closing · Rated by MA · Mar 21</div>
+                </div>
+                <span class="text-xs bg-red-100 text-red-600 px-2 py-0.5 rounded-full">Not Relevant</span>
+              </div>
+              <div class="flex items-start gap-3 p-3 rounded-lg border border-gray-100 hover:bg-gray-50">
+                <span class="text-green-500 mt-0.5">👍</span>
+                <div class="flex-1">
+                  <div class="text-xs font-semibold">"Ask who internally would champion..."</div>
+                  <div class="text-xs text-gray-400 mt-0.5">Discovery · Rated by MA · Mar 21</div>
+                </div>
+                <span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Useful</span>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-4 border-t border-gray-100">
+              <div class="flex justify-between text-sm mb-2">
+                <span class="text-gray-500">Overall usefulness rate</span>
+                <span class="font-semibold text-green-600">74%</span>
+              </div>
+              <div class="w-full bg-gray-100 rounded-full h-3">
+                <div class="bg-green-500 h-3 rounded-full" style="width:74%"></div>
+              </div>
+              <div class="text-xs text-gray-400 mt-1">Based on 94 manager ratings across 247 calls</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistical significance notice -->
+      <div class="bg-blue-50 border border-blue-200 rounded-xl px-5 py-4 flex items-start gap-3">
+        <svg class="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <div>
+          <p class="text-sm text-blue-800 font-medium">Statistical Significance — F-18</p>
+          <p class="text-sm text-blue-700 mt-0.5">This analysis is based on 247 calls. The SRS requires a minimum of 20–30 calls for statistically meaningful results. The current dataset exceeds this threshold.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Mobile Bottom Tab Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-30" style="padding-bottom:env(safe-area-inset-bottom)">
+  <div class="flex">
+    <a href="index.html" class="tab-item flex flex-col items-center py-2 flex-1 gap-0.5 text-gray-400">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <span class="text-[10px] font-medium">Home</span>
+    </a>
+    <a href="calls.html" class="tab-item flex flex-col items-center py-2 flex-1 gap-0.5 text-gray-400">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+      <span class="text-[10px] font-medium">Calls</span>
+    </a>
+    <a href="scorecard.html" class="tab-item flex flex-col items-center py-2 flex-1 gap-0.5 text-gray-400">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+      <span class="text-[10px] font-medium">Scorecard</span>
+    </a>
+    <a href="playbook.html" class="tab-item flex flex-col items-center py-2 flex-1 gap-0.5 text-gray-400">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+      <span class="text-[10px] font-medium">Playbooks</span>
+    </a>
+    <a href="analytics.html" class="tab-item flex flex-col items-center py-2 flex-1 gap-0.5 text-blue-600">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      <span class="text-[10px] font-semibold">Analytics</span>
+    </a>
+  </div>
+</nav>
+
+<script>
+  new Chart(document.getElementById('distributionChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Objection Handling', 'Discovery', 'Closing', 'Pricing', 'Rapport Building'],
+      datasets: [{
+        label: 'High Impact',
+        data: [142, 88, 52, 20, 10],
+        backgroundColor: '#EF4444', borderRadius: 4
+      }, {
+        label: 'Medium Impact',
+        data: [120, 95, 71, 48, 14],
+        backgroundColor: '#F97316', borderRadius: 4
+      }, {
+        label: 'Low Impact',
+        data: [76, 49, 46, 30, 30],
+        backgroundColor: '#FCD34D', borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11 } } } },
+      scales: {
+        x: { stacked: true, grid: { display: false } },
+        y: { stacked: true, grid: { color: '#F3F4F6' } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('trendChart'), {
+    type: 'line',
+    data: {
+      labels: ['Jan W1', 'Jan W2', 'Jan W3', 'Jan W4', 'Feb W1', 'Feb W2', 'Feb W3', 'Feb W4', 'Mar W1', 'Mar W2', 'Mar W3', 'Mar W4'],
+      datasets: [{
+        label: 'Objection Handling',
+        data: [4.2, 4.0, 4.1, 3.9, 3.8, 3.9, 3.7, 3.6, 3.8, 3.5, 3.6, 3.4],
+        borderColor: '#EF4444', tension: 0.3, pointRadius: 3
+      }, {
+        label: 'Discovery',
+        data: [3.1, 3.0, 2.9, 3.0, 2.8, 2.8, 2.7, 2.6, 2.7, 2.6, 2.5, 2.4],
+        borderColor: '#FB923C', tension: 0.3, pointRadius: 3
+      }, {
+        label: 'Closing',
+        data: [2.5, 2.4, 2.3, 2.4, 2.2, 2.2, 2.1, 2.2, 2.1, 2.0, 2.1, 2.0],
+        borderColor: '#FBBF24', tension: 0.3, pointRadius: 3
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11 } } } },
+      scales: {
+        y: { title: { display: true, text: 'Avg per call', font: { size: 11 } }, grid: { color: '#F3F4F6' } },
+        x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('qualityChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Discovery', 'Objection\nHandling', 'Closing', 'Pricing', 'Rapport\nBuilding'],
+      datasets: [{
+        label: 'Useful (%)',
+        data: [82, 71, 68, 74, 80],
+        backgroundColor: '#10B981', borderRadius: 4
+      }, {
+        label: 'Not Relevant (%)',
+        data: [18, 29, 32, 26, 20],
+        backgroundColor: '#E5E7EB', borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } },
+      scales: {
+        x: { stacked: true, grid: { display: false } },
+        y: { stacked: true, max: 100, grid: { color: '#F3F4F6' }, ticks: { callback: v => v + '%' } }
+      }
+    }
+  });
+</script>
+</body>
+</html>

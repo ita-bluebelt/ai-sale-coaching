@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Sale Coaching — BPMN Process</title>
+  <link rel="stylesheet" href="https://unpkg.com/bpmn-js@17/dist/assets/diagram-js.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/bpmn-js@17/dist/assets/bpmn-js.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/bpmn-js@17/dist/assets/bpmn-font/css/bpmn.css"/>
+  <script src="https://unpkg.com/bpmn-js@17/dist/bpmn-viewer.development.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    * { font-family: 'Inter', sans-serif; }
+    #canvas { width: 100%; height: 100%; background: #F8FAFC; }
+    .bjs-powered-by { display: none !important; }
+    .djs-palette { display: none !important; }
+    .tab-item { transition: color 0.15s; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+<div class="flex flex-col h-screen">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-gray-200 px-4 md:px-8 py-3 flex items-center justify-between flex-shrink-0 z-10">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="flex items-center gap-2 text-gray-400 hover:text-gray-700">
+        <div class="w-7 h-7 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-xs text-white">AI</div>
+      </a>
+      <div class="w-px h-5 bg-gray-300"></div>
+      <div>
+        <h1 class="text-base md:text-lg font-semibold">BPMN — AI Sale Coaching Process</h1>
+        <p class="text-xs text-gray-400 hidden sm:block">End-to-end flow: Playbook Config → AI Scoring Pipeline → Scorecard Review</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="zoomFit()" class="px-3 py-1.5 border border-gray-200 rounded-lg text-xs hover:bg-gray-50 flex items-center gap-1">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+        Fit
+      </button>
+      <button onclick="zoomIn()" class="px-3 py-1.5 border border-gray-200 rounded-lg text-xs hover:bg-gray-50">＋ Zoom</button>
+      <button onclick="zoomOut()" class="px-3 py-1.5 border border-gray-200 rounded-lg text-xs hover:bg-gray-50">− Zoom</button>
+    </div>
+  </header>
+
+  <!-- Legend bar -->
+  <div class="bg-white border-b border-gray-100 px-4 md:px-8 py-2 flex items-center gap-4 md:gap-6 flex-wrap flex-shrink-0 text-xs overflow-x-auto">
+    <div class="flex items-center gap-1.5 whitespace-nowrap"><span class="w-4 h-4 rounded bg-blue-100 border border-blue-400 inline-block"></span>System Task (Auto)</div>
+    <div class="flex items-center gap-1.5 whitespace-nowrap"><span class="w-4 h-4 rounded bg-white border border-gray-400 inline-block"></span>User Task</div>
+    <div class="flex items-center gap-1.5 whitespace-nowrap"><span class="w-3 h-3 rotate-45 bg-yellow-100 border border-yellow-400 inline-block"></span>Gateway</div>
+    <div class="flex items-center gap-1.5 whitespace-nowrap"><span class="w-3.5 h-3.5 rounded-full bg-green-100 border-2 border-green-500 inline-block"></span>Start Event</div>
+    <div class="flex items-center gap-1.5 whitespace-nowrap"><span class="w-3.5 h-3.5 rounded-full bg-red-100 border-2 border-red-500 inline-block"></span>End Event</div>
+    <div class="flex items-center gap-1.5 whitespace-nowrap text-gray-400">🔵 Message Flow &nbsp; ➜ Sequence Flow</div>
+    <div class="ml-auto flex items-center gap-1.5 whitespace-nowrap text-gray-400">Scroll / pinch to zoom · Drag to pan</div>
+  </div>
+
+  <!-- BPMN Canvas -->
+  <div class="flex-1 relative overflow-hidden">
+    <div id="canvas"></div>
+  </div>
+
+  <!-- Mobile Bottom Tab Bar -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-30" style="padding-bottom:env(safe-area-inset-bottom)">
+    <div class="flex">
+      <a href="index.html" class="tab-item flex flex-col items-center py-2 flex-1 gap-0.5 text-gray-400">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span class="text-[10px] font-medium">Home</span>
+      </a>
+      <a href="calls.html" class="tab-item flex flex-col items-center py-2 flex-1 gap-0.5 text-gray-400">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        <span class="text-[10px] font-medium">Calls</span>
+      </a>
+      <a href="scorecard.html" class="tab-item flex flex-col items-center py-2 flex-1 gap-0.5 text-gray-400">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        <span class="text-[10px] font-medium">Scorecard</span>
+      </a>
+      <a href="playbook.html" class="tab-item flex flex-col items-center py-2 flex-1 gap-0.5 text-gray-400">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span class="text-[10px] font-medium">Playbooks</span>
+      </a>
+      <a href="analytics.html" class="tab-item flex flex-col items-center py-2 flex-1 gap-0.5 text-gray-400">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        <span class="text-[10px] font-medium">Analytics</span>
+      </a>
+    </div>
+  </nav>
+</div>
+
+<script>
+var bpmnXML = `<?xml version="1.0" encoding="UTF-8"?>
+<bpmn2:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bpmn2="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_1" targetNamespace="http://ai-sale-coaching">
+
+  <bpmn2:message id="Msg_PlaybookActive" name="PlaybookActivated"/>
+  <bpmn2:message id="Msg_TranscriptReady" name="TranscriptReady"/>
+  <bpmn2:message id="Msg_ScorecardReady" name="ScorecardReady"/>
+
+  <bpmn2:collaboration id="Collab_AISaleCoaching">
+    <bpmn2:participant id="Pool_Manager" name="Manager / Admin" processRef="Proc_Manager"/>
+    <bpmn2:participant id="Pool_System"  name="Hệ thống AI (Tự động)" processRef="Proc_System"/>
+    <bpmn2:participant id="Pool_Rep"     name="Sales Rep" processRef="Proc_Rep"/>
+    <bpmn2:messageFlow id="MF_ScorecardToMgr" name="Scorecard ready" sourceRef="EE_System" targetRef="ICE_ScorecardMgr"/>
+    <bpmn2:messageFlow id="MF_ScorecardToRep" name="Scorecard ready" sourceRef="EE_System" targetRef="ICE_ScorecardRep"/>
+  </bpmn2:collaboration>
+
+  <!-- ═══════════════════════════════════════════
+       PROCESS: Manager / Admin
+  ═══════════════════════════════════════════ -->
+  <bpmn2:process id="Proc_Manager" isExecutable="false">
+
+    <bpmn2:startEvent id="SE_Mgr" name="Bắt đầu&#10;Cấu hình">
+      <bpmn2:outgoing>F_M1</bpmn2:outgoing>
+    </bpmn2:startEvent>
+
+    <bpmn2:userTask id="T_F01" name="F-01&#10;Tạo Playbook&#10;(MEDDIC / SPIN / Custom)">
+      <bpmn2:incoming>F_M1</bpmn2:incoming>
+      <bpmn2:outgoing>F_M2</bpmn2:outgoing>
+    </bpmn2:userTask>
+
+    <bpmn2:userTask id="T_F02" name="F-02&#10;Thêm / Sửa Tiêu chí&#10;(Tên · Weight % · Scale)">
+      <bpmn2:incoming>F_M2</bpmn2:incoming>
+      <bpmn2:incoming>F_M_Fix</bpmn2:incoming>
+      <bpmn2:outgoing>F_M3</bpmn2:outgoing>
+    </bpmn2:userTask>
+
+    <bpmn2:exclusiveGateway id="GW_Weight" name="Tổng Weight&#10;= 100%?">
+      <bpmn2:incoming>F_M3</bpmn2:incoming>
+      <bpmn2:outgoing>F_M4_Yes</bpmn2:outgoing>
+      <bpmn2:outgoing>F_M4_No</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+
+    <bpmn2:userTask id="T_FixWeight" name="Điều chỉnh&#10;Weight">
+      <bpmn2:incoming>F_M4_No</bpmn2:incoming>
+      <bpmn2:outgoing>F_M_Fix</bpmn2:outgoing>
+    </bpmn2:userTask>
+
+    <bpmn2:userTask id="T_Activate" name="Kích hoạt&#10;Playbook">
+      <bpmn2:incoming>F_M4_Yes</bpmn2:incoming>
+      <bpmn2:outgoing>F_M5</bpmn2:outgoing>
+    </bpmn2:userTask>
+
+    <bpmn2:endEvent id="EE_PlaybookReady" name="Playbook&#10;Sẵn sàng">
+      <bpmn2:incoming>F_M5</bpmn2:incoming>
+      <bpmn2:messageEventDefinition messageRef="Msg_PlaybookActive"/>
+    </bpmn2:endEvent>
+
+    <!-- Review section -->
+    <bpmn2:intermediateCatchEvent id="ICE_ScorecardMgr" name="Nhận&#10;Scorecard">
+      <bpmn2:outgoing>F_R1</bpmn2:outgoing>
+      <bpmn2:messageEventDefinition messageRef="Msg_ScorecardReady"/>
+    </bpmn2:intermediateCatchEvent>
+
+    <bpmn2:userTask id="T_F05" name="F-05&#10;Xem Scorecard&#10;(Score · Chi tiết · AI Comments)">
+      <bpmn2:incoming>F_R1</bpmn2:incoming>
+      <bpmn2:outgoing>F_R2</bpmn2:outgoing>
+    </bpmn2:userTask>
+
+    <bpmn2:exclusiveGateway id="GW_Review" name="Cần điều&#10;chỉnh?">
+      <bpmn2:incoming>F_R2</bpmn2:incoming>
+      <bpmn2:outgoing>F_R3_Yes</bpmn2:outgoing>
+      <bpmn2:outgoing>F_R3_No</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+
+    <bpmn2:userTask id="T_F06" name="F-06 (Post-MVP)&#10;Override Score&#10;+ Ghi lý do">
+      <bpmn2:incoming>F_R3_Yes</bpmn2:incoming>
+      <bpmn2:outgoing>F_R4</bpmn2:outgoing>
+    </bpmn2:userTask>
+
+    <bpmn2:userTask id="T_F07" name="F-07 (Post-MVP)&#10;Thêm Coaching&#10;Comment">
+      <bpmn2:incoming>F_R4</bpmn2:incoming>
+      <bpmn2:outgoing>F_R5</bpmn2:outgoing>
+    </bpmn2:userTask>
+
+    <bpmn2:exclusiveGateway id="GW_ReviewJoin">
+      <bpmn2:incoming>F_R5</bpmn2:incoming>
+      <bpmn2:incoming>F_R3_No</bpmn2:incoming>
+      <bpmn2:outgoing>F_R6</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+
+    <bpmn2:endEvent id="EE_ReviewDone" name="Review&#10;Hoàn tất">
+      <bpmn2:incoming>F_R6</bpmn2:incoming>
+    </bpmn2:endEvent>
+
+    <bpmn2:sequenceFlow id="F_M1"     sourceRef="SE_Mgr"        targetRef="T_F01"/>
+    <bpmn2:sequenceFlow id="F_M2"     sourceRef="T_F01"         targetRef="T_F02"/>
+    <bpmn2:sequenceFlow id="F_M3"     sourceRef="T_F02"         targetRef="GW_Weight"/>
+    <bpmn2:sequenceFlow id="F_M4_Yes" name="Có" sourceRef="GW_Weight" targetRef="T_Activate"/>
+    <bpmn2:sequenceFlow id="F_M4_No"  name="Không" sourceRef="GW_Weight" targetRef="T_FixWeight"/>
+    <bpmn2:sequenceFlow id="F_M_Fix"  sourceRef="T_FixWeight"   targetRef="T_F02"/>
+    <bpmn2:sequenceFlow id="F_M5"     sourceRef="T_Activate"    targetRef="EE_PlaybookReady"/>
+    <bpmn2:sequenceFlow id="F_R1"     sourceRef="ICE_ScorecardMgr" targetRef="T_F05"/>
+    <bpmn2:sequenceFlow id="F_R2"     sourceRef="T_F05"         targetRef="GW_Review"/>
+    <bpmn2:sequenceFlow id="F_R3_Yes" name="Có" sourceRef="GW_Review" targetRef="T_F06"/>
+    <bpmn2:sequenceFlow id="F_R3_No"  name="Không" sourceRef="GW_Review" targetRef="GW_ReviewJoin"/>
+    <bpmn2:sequenceFlow id="F_R4"     sourceRef="T_F06"         targetRef="T_F07"/>
+    <bpmn2:sequenceFlow id="F_R5"     sourceRef="T_F07"         targetRef="GW_ReviewJoin"/>
+    <bpmn2:sequenceFlow id="F_R6"     sourceRef="GW_ReviewJoin" targetRef="EE_ReviewDone"/>
+  </bpmn2:process>
+
+  <!-- ═══════════════════════════════════════════
+       PROCESS: AI System (Automated Pipeline)
+  ═══════════════════════════════════════════ -->
+  <bpmn2:process id="Proc_System" isExecutable="false">
+
+    <bpmn2:startEvent id="SE_System" name="Transcript&#10;Sẵn sàng">
+      <bpmn2:outgoing>F_S1</bpmn2:outgoing>
+      <bpmn2:messageEventDefinition messageRef="Msg_TranscriptReady"/>
+    </bpmn2:startEvent>
+
+    <bpmn2:serviceTask id="T_F04" name="F-04&#10;Auto-Score cuộc gọi&#10;(≤ 5 phút)">
+      <bpmn2:incoming>F_S1</bpmn2:incoming>
+      <bpmn2:outgoing>F_S2</bpmn2:outgoing>
+    </bpmn2:serviceTask>
+
+    <bpmn2:serviceTask id="T_F10" name="F-10&#10;Xác định&#10;Missed Moments">
+      <bpmn2:incoming>F_S2</bpmn2:incoming>
+      <bpmn2:outgoing>F_S3</bpmn2:outgoing>
+    </bpmn2:serviceTask>
+
+    <bpmn2:serviceTask id="T_F11" name="F-11&#10;Phân loại&#10;Situation Type">
+      <bpmn2:incoming>F_S3</bpmn2:incoming>
+      <bpmn2:outgoing>F_S4</bpmn2:outgoing>
+    </bpmn2:serviceTask>
+
+    <bpmn2:parallelGateway id="GW_PSplit">
+      <bpmn2:incoming>F_S4</bpmn2:incoming>
+      <bpmn2:outgoing>F_S5a</bpmn2:outgoing>
+      <bpmn2:outgoing>F_S5b</bpmn2:outgoing>
+      <bpmn2:outgoing>F_S5c</bpmn2:outgoing>
+    </bpmn2:parallelGateway>
+
+    <bpmn2:serviceTask id="T_F12" name="F-12&#10;Tạo Action&#10;Suggestions">
+      <bpmn2:incoming>F_S5a</bpmn2:incoming>
+      <bpmn2:outgoing>F_S6a</bpmn2:outgoing>
+    </bpmn2:serviceTask>
+
+    <bpmn2:serviceTask id="T_F13" name="F-13&#10;Tạo Reasoning&#10;(Coaching Tone)">
+      <bpmn2:incoming>F_S5b</bpmn2:incoming>
+      <bpmn2:outgoing>F_S6b</bpmn2:outgoing>
+    </bpmn2:serviceTask>
+
+    <bpmn2:serviceTask id="T_F14" name="F-14&#10;Link to&#10;Playbook Criteria">
+      <bpmn2:incoming>F_S5c</bpmn2:incoming>
+      <bpmn2:outgoing>F_S6c</bpmn2:outgoing>
+    </bpmn2:serviceTask>
+
+    <bpmn2:parallelGateway id="GW_PJoin">
+      <bpmn2:incoming>F_S6a</bpmn2:incoming>
+      <bpmn2:incoming>F_S6b</bpmn2:incoming>
+      <bpmn2:incoming>F_S6c</bpmn2:incoming>
+      <bpmn2:outgoing>F_S7</bpmn2:outgoing>
+    </bpmn2:parallelGateway>
+
+    <bpmn2:serviceTask id="T_F15" name="F-15&#10;Gắn marker trong&#10;Transcript Viewer">
+      <bpmn2:incoming>F_S7</bpmn2:incoming>
+      <bpmn2:outgoing>F_S8</bpmn2:outgoing>
+    </bpmn2:serviceTask>
+
+    <bpmn2:serviceTask id="T_F16" name="F-16&#10;Tạo Top 3&#10;Suggestions Card">
+      <bpmn2:incoming>F_S8</bpmn2:incoming>
+      <bpmn2:outgoing>F_S9</bpmn2:outgoing>
+    </bpmn2:serviceTask>
+
+    <bpmn2:endEvent id="EE_System" name="Scorecard&#10;Hoàn chỉnh">
+      <bpmn2:incoming>F_S9</bpmn2:incoming>
+      <bpmn2:messageEventDefinition messageRef="Msg_ScorecardReady"/>
+    </bpmn2:endEvent>
+
+    <bpmn2:sequenceFlow id="F_S1"  sourceRef="SE_System"   targetRef="T_F04"/>
+    <bpmn2:sequenceFlow id="F_S2"  sourceRef="T_F04"       targetRef="T_F10"/>
+    <bpmn2:sequenceFlow id="F_S3"  sourceRef="T_F10"       targetRef="T_F11"/>
+    <bpmn2:sequenceFlow id="F_S4"  sourceRef="T_F11"       targetRef="GW_PSplit"/>
+    <bpmn2:sequenceFlow id="F_S5a" sourceRef="GW_PSplit"   targetRef="T_F12"/>
+    <bpmn2:sequenceFlow id="F_S5b" sourceRef="GW_PSplit"   targetRef="T_F13"/>
+    <bpmn2:sequenceFlow id="F_S5c" sourceRef="GW_PSplit"   targetRef="T_F14"/>
+    <bpmn2:sequenceFlow id="F_S6a" sourceRef="T_F12"       targetRef="GW_PJoin"/>
+    <bpmn2:sequenceFlow id="F_S6b" sourceRef="T_F13"       targetRef="GW_PJoin"/>
+    <bpmn2:sequenceFlow id="F_S6c" sourceRef="T_F14"       targetRef="GW_PJoin"/>
+    <bpmn2:sequenceFlow id="F_S7"  sourceRef="GW_PJoin"    targetRef="T_F15"/>
+    <bpmn2:sequenceFlow id="F_S8"  sourceRef="T_F15"       targetRef="T_F16"/>
+    <bpmn2:sequenceFlow id="F_S9"  sourceRef="T_F16"       targetRef="EE_System"/>
+  </bpmn2:process>
+
+  <!-- ═══════════════════════════════════════════
+       PROCESS: Sales Rep
+  ═══════════════════════════════════════════ -->
+  <bpmn2:process id="Proc_Rep" isExecutable="false">
+
+    <bpmn2:intermediateCatchEvent id="ICE_ScorecardRep" name="Nhận thông báo&#10;Scorecard">
+      <bpmn2:outgoing>F_P1</bpmn2:outgoing>
+      <bpmn2:messageEventDefinition messageRef="Msg_ScorecardReady"/>
+    </bpmn2:intermediateCatchEvent>
+
+    <bpmn2:userTask id="T_Rep_Score" name="F-05&#10;Xem Scorecard&#10;(Score tổng + Chi tiết)">
+      <bpmn2:incoming>F_P1</bpmn2:incoming>
+      <bpmn2:outgoing>F_P2</bpmn2:outgoing>
+    </bpmn2:userTask>
+
+    <bpmn2:userTask id="T_Rep_Top3" name="F-16&#10;Xem Top 3&#10;Suggestions">
+      <bpmn2:incoming>F_P2</bpmn2:incoming>
+      <bpmn2:outgoing>F_P3</bpmn2:outgoing>
+    </bpmn2:userTask>
+
+    <bpmn2:userTask id="T_Rep_Transcript" name="F-15&#10;Xem Suggestions&#10;trong Transcript">
+      <bpmn2:incoming>F_P3</bpmn2:incoming>
+      <bpmn2:outgoing>F_P4</bpmn2:outgoing>
+    </bpmn2:userTask>
+
+    <bpmn2:endEvent id="EE_Rep" name="Học xong">
+      <bpmn2:incoming>F_P4</bpmn2:incoming>
+    </bpmn2:endEvent>
+
+    <bpmn2:sequenceFlow id="F_P1" sourceRef="ICE_ScorecardRep"  targetRef="T_Rep_Score"/>
+    <bpmn2:sequenceFlow id="F_P2" sourceRef="T_Rep_Score"       targetRef="T_Rep_Top3"/>
+    <bpmn2:sequenceFlow id="F_P3" sourceRef="T_Rep_Top3"        targetRef="T_Rep_Transcript"/>
+    <bpmn2:sequenceFlow id="F_P4" sourceRef="T_Rep_Transcript"  targetRef="EE_Rep"/>
+  </bpmn2:process>
+
+  <!-- ═══════════════════════════════════════════
+       DIAGRAM INTERCHANGE (visual layout)
+  ═══════════════════════════════════════════ -->
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collab_AISaleCoaching">
+
+      <!-- ── POOLS ── -->
+      <bpmndi:BPMNShape id="Shape_Pool_Manager" bpmnElement="Pool_Manager" isHorizontal="true">
+        <dc:Bounds x="20" y="20" width="2060" height="230"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Pool_System" bpmnElement="Pool_System" isHorizontal="true">
+        <dc:Bounds x="20" y="270" width="2060" height="310"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Pool_Rep" bpmnElement="Pool_Rep" isHorizontal="true">
+        <dc:Bounds x="20" y="600" width="2060" height="170"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+
+      <!-- ── MANAGER ELEMENTS ── -->
+      <bpmndi:BPMNShape id="Shape_SE_Mgr" bpmnElement="SE_Mgr">
+        <dc:Bounds x="92" y="116" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="72" y="158" width="76" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_F01" bpmnElement="T_F01">
+        <dc:Bounds x="178" y="94" width="150" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_F02" bpmnElement="T_F02">
+        <dc:Bounds x="388" y="94" width="150" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Weight" bpmnElement="GW_Weight" isMarkerVisible="true">
+        <dc:Bounds x="598" y="114" width="40" height="40"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="575" y="160" width="86" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_FixWeight" bpmnElement="T_FixWeight">
+        <dc:Bounds x="490" y="192" width="120" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_Activate" bpmnElement="T_Activate">
+        <dc:Bounds x="698" y="104" width="130" height="60"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_EE_PlaybookReady" bpmnElement="EE_PlaybookReady">
+        <dc:Bounds x="892" y="116" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="868" y="158" width="84" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Shape_ICE_ScorecardMgr" bpmnElement="ICE_ScorecardMgr">
+        <dc:Bounds x="1102" y="116" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1082" y="158" width="76" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_F05" bpmnElement="T_F05">
+        <dc:Bounds x="1188" y="94" width="150" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Review" bpmnElement="GW_Review" isMarkerVisible="true">
+        <dc:Bounds x="1398" y="114" width="40" height="40"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1375" y="160" width="86" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_F06" bpmnElement="T_F06">
+        <dc:Bounds x="1498" y="50" width="150" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_F07" bpmnElement="T_F07">
+        <dc:Bounds x="1498" y="150" width="150" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_ReviewJoin" bpmnElement="GW_ReviewJoin" isMarkerVisible="true">
+        <dc:Bounds x="1708" y="114" width="40" height="40"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_EE_ReviewDone" bpmnElement="EE_ReviewDone">
+        <dc:Bounds x="1812" y="116" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1792" y="158" width="76" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <!-- ── SYSTEM ELEMENTS ── -->
+      <bpmndi:BPMNShape id="Shape_SE_System" bpmnElement="SE_System">
+        <dc:Bounds x="92" y="406" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="72" y="448" width="76" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_F04" bpmnElement="T_F04">
+        <dc:Bounds x="178" y="384" width="150" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_F10" bpmnElement="T_F10">
+        <dc:Bounds x="388" y="384" width="150" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_F11" bpmnElement="T_F11">
+        <dc:Bounds x="598" y="384" width="150" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_PSplit" bpmnElement="GW_PSplit">
+        <dc:Bounds x="808" y="404" width="40" height="40"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="808" y="384" width="40" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_F12" bpmnElement="T_F12">
+        <dc:Bounds x="908" y="310" width="150" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_F13" bpmnElement="T_F13">
+        <dc:Bounds x="908" y="394" width="150" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_F14" bpmnElement="T_F14">
+        <dc:Bounds x="908" y="478" width="150" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_PJoin" bpmnElement="GW_PJoin">
+        <dc:Bounds x="1118" y="404" width="40" height="40"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_F15" bpmnElement="T_F15">
+        <dc:Bounds x="1218" y="384" width="150" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_F16" bpmnElement="T_F16">
+        <dc:Bounds x="1428" y="384" width="150" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_EE_System" bpmnElement="EE_System">
+        <dc:Bounds x="1648" y="406" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1628" y="448" width="76" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <!-- ── REP ELEMENTS ── -->
+      <bpmndi:BPMNShape id="Shape_ICE_ScorecardRep" bpmnElement="ICE_ScorecardRep">
+        <dc:Bounds x="1648" y="666" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1622" y="708" width="88" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_Rep_Score" bpmnElement="T_Rep_Score">
+        <dc:Bounds x="1744" y="644" width="150" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_Rep_Top3" bpmnElement="T_Rep_Top3">
+        <dc:Bounds x="1954" y="644" width="150" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_T_Rep_Transcript" bpmnElement="T_Rep_Transcript">
+        <dc:Bounds x="1744" y="740" width="150" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_EE_Rep" bpmnElement="EE_Rep">
+        <dc:Bounds x="1960" y="762" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1944" y="804" width="68" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <!-- ── SEQUENCE FLOWS: Manager ── -->
+      <bpmndi:BPMNEdge id="Edge_F_M1" bpmnElement="F_M1">
+        <di:waypoint x="128" y="134"/><di:waypoint x="178" y="134"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_M2" bpmnElement="F_M2">
+        <di:waypoint x="328" y="134"/><di:waypoint x="388" y="134"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_M3" bpmnElement="F_M3">
+        <di:waypoint x="538" y="134"/><di:waypoint x="598" y="134"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_M4_Yes" bpmnElement="F_M4_Yes">
+        <di:waypoint x="638" y="134"/><di:waypoint x="698" y="134"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="650" y="116" width="22" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_M4_No" bpmnElement="F_M4_No">
+        <di:waypoint x="618" y="154"/><di:waypoint x="618" y="217"/><di:waypoint x="610" y="217"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="620" y="175" width="36" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_M_Fix" bpmnElement="F_M_Fix">
+        <di:waypoint x="490" y="217"/><di:waypoint x="463" y="217"/><di:waypoint x="463" y="134"/><di:waypoint x="388" y="134"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_M5" bpmnElement="F_M5">
+        <di:waypoint x="828" y="134"/><di:waypoint x="892" y="134"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_R1" bpmnElement="F_R1">
+        <di:waypoint x="1138" y="134"/><di:waypoint x="1188" y="134"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_R2" bpmnElement="F_R2">
+        <di:waypoint x="1338" y="134"/><di:waypoint x="1398" y="134"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_R3_Yes" bpmnElement="F_R3_Yes">
+        <di:waypoint x="1418" y="114"/><di:waypoint x="1418" y="85"/><di:waypoint x="1498" y="85"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1425" y="90" width="22" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_R3_No" bpmnElement="F_R3_No">
+        <di:waypoint x="1438" y="134"/><di:waypoint x="1708" y="134"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1560" y="116" width="36" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_R4" bpmnElement="F_R4">
+        <di:waypoint x="1648" y="85"/><di:waypoint x="1668" y="85"/><di:waypoint x="1668" y="150"/><di:waypoint x="1648" y="185"/><di:waypoint x="1498" y="185"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_R5" bpmnElement="F_R5">
+        <di:waypoint x="1648" y="185"/><di:waypoint x="1728" y="185"/><di:waypoint x="1728" y="154"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_R6" bpmnElement="F_R6">
+        <di:waypoint x="1748" y="134"/><di:waypoint x="1812" y="134"/>
+      </bpmndi:BPMNEdge>
+
+      <!-- ── SEQUENCE FLOWS: System ── -->
+      <bpmndi:BPMNEdge id="Edge_F_S1" bpmnElement="F_S1">
+        <di:waypoint x="128" y="424"/><di:waypoint x="178" y="424"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_S2" bpmnElement="F_S2">
+        <di:waypoint x="328" y="424"/><di:waypoint x="388" y="424"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_S3" bpmnElement="F_S3">
+        <di:waypoint x="538" y="424"/><di:waypoint x="598" y="424"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_S4" bpmnElement="F_S4">
+        <di:waypoint x="748" y="424"/><di:waypoint x="808" y="424"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_S5a" bpmnElement="F_S5a">
+        <di:waypoint x="828" y="404"/><di:waypoint x="828" y="350"/><di:waypoint x="908" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_S5b" bpmnElement="F_S5b">
+        <di:waypoint x="848" y="424"/><di:waypoint x="908" y="434"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_S5c" bpmnElement="F_S5c">
+        <di:waypoint x="828" y="444"/><di:waypoint x="828" y="518"/><di:waypoint x="908" y="518"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_S6a" bpmnElement="F_S6a">
+        <di:waypoint x="1058" y="350"/><di:waypoint x="1138" y="350"/><di:waypoint x="1138" y="424"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_S6b" bpmnElement="F_S6b">
+        <di:waypoint x="1058" y="434"/><di:waypoint x="1118" y="434"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_S6c" bpmnElement="F_S6c">
+        <di:waypoint x="1058" y="518"/><di:waypoint x="1138" y="518"/><di:waypoint x="1138" y="444"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_S7" bpmnElement="F_S7">
+        <di:waypoint x="1158" y="424"/><di:waypoint x="1218" y="424"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_S8" bpmnElement="F_S8">
+        <di:waypoint x="1368" y="424"/><di:waypoint x="1428" y="424"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_S9" bpmnElement="F_S9">
+        <di:waypoint x="1578" y="424"/><di:waypoint x="1648" y="424"/>
+      </bpmndi:BPMNEdge>
+
+      <!-- ── SEQUENCE FLOWS: Rep ── -->
+      <bpmndi:BPMNEdge id="Edge_F_P1" bpmnElement="F_P1">
+        <di:waypoint x="1684" y="684"/><di:waypoint x="1744" y="684"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_P2" bpmnElement="F_P2">
+        <di:waypoint x="1894" y="684"/><di:waypoint x="1954" y="684"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_P3" bpmnElement="F_P3">
+        <di:waypoint x="2029" y="724"/><di:waypoint x="2029" y="780"/><di:waypoint x="1894" y="780"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_P4" bpmnElement="F_P4">
+        <di:waypoint x="1894" y="780"/><di:waypoint x="1960" y="780"/>
+      </bpmndi:BPMNEdge>
+
+      <!-- ── MESSAGE FLOWS ── -->
+      <bpmndi:BPMNEdge id="Edge_MF_ScorecardToMgr" bpmnElement="MF_ScorecardToMgr">
+        <di:waypoint x="1666" y="406"/><di:waypoint x="1666" y="340"/><di:waypoint x="1120" y="340"/><di:waypoint x="1120" y="152"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1300" y="322" width="90" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_MF_ScorecardToRep" bpmnElement="MF_ScorecardToRep">
+        <di:waypoint x="1666" y="442"/><di:waypoint x="1666" y="666"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1672" y="540" width="90" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn2:definitions>`;
+
+  var viewer = new BpmnJS({ container: '#canvas' });
+
+  viewer.importXML(bpmnXML).then(function(result) {
+    if (result.warnings && result.warnings.length) {
+      console.warn('BPMN warnings:', result.warnings);
+    }
+    viewer.get('canvas').zoom('fit-viewport', 'auto');
+  }).catch(function(err) {
+    console.error('Could not import BPMN', err);
+    document.getElementById('canvas').innerHTML =
+      '<div class="flex items-center justify-center h-full text-red-500 p-8">Error loading BPMN: ' + err.message + '</div>';
+  });
+
+  function zoomFit()  { viewer.get('canvas').zoom('fit-viewport', 'auto'); }
+  function zoomIn()   { viewer.get('canvas').zoom(viewer.get('canvas').zoom() * 1.2); }
+  function zoomOut()  { viewer.get('canvas').zoom(viewer.get('canvas').zoom() / 1.2); }
+</script>
+</body>
+</html>
